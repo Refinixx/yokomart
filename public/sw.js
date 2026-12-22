@@ -1,5 +1,5 @@
 /* YokaMart PWA service worker — installable app shell, offline pages and fast static assets */
-const CACHE_VERSION = "yokamart-ntsfmqfu3j";
+const CACHE_VERSION = "yokamart-buwtigqcdp";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const PAGES_CACHE = `${CACHE_VERSION}-pages`;
 const RSC_CACHE = `${CACHE_VERSION}-rsc`;

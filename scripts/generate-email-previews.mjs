@@ -77,7 +77,10 @@ ${cards}
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>YokaMart — Email previews (${templates.length} templates)</title>
-<link rel="icon" href="favicon.svg" />
+<link rel="icon" href="favicon.ico" sizes="any" />
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -205,8 +208,16 @@ async function main() {
 
   // Make sure the exact original logo assets are available next to the gallery and every preview
   // (same-folder assets load both offline and inside the OpenCode in-app preview origin).
-  for (const file of ["yokomart-wordmark.png", "yokomart-wordmark-white.png", "favicon.svg"]) {
-    const src = path.join(ROOT, "public", file === "favicon.svg" ? "logo/favicon.svg" : `logo/${file}`);
+  const assetSources = [
+    ["public/logo/yokomart-wordmark.png", "yokomart-wordmark.png"],
+    ["public/logo/yokomart-wordmark-white.png", "yokomart-wordmark-white.png"],
+    ["public/logo/favicon.svg", "favicon.svg"],
+    ["public/favicon.ico", "favicon.ico"],
+    ["public/icons/icon-192.png", "icon-192.png"],
+    ["public/icons/apple-touch-icon.png", "apple-touch-icon.png"],
+  ];
+  for (const [relative, file] of assetSources) {
+    const src = path.join(ROOT, relative);
     if (fs.existsSync(src)) {
       fs.copyFileSync(src, path.join(ASSET_DIR, file));
       fs.copyFileSync(src, path.join(EMAIL_DIR, file));
@@ -221,7 +232,7 @@ async function main() {
 
   // Remove previews from templates that no longer exist so the gallery never shows stale files.
   const currentIds = new Set(templates.map((t) => t.id));
-  const protectedAssets = new Set(["yokomart-wordmark", "yokomart-wordmark-white", "favicon", "index"]);
+  const protectedAssets = new Set(["yokomart-wordmark", "yokomart-wordmark-white", "favicon", "icon-192", "apple-touch-icon", "index"]);
   for (const file of fs.readdirSync(EMAIL_DIR)) {
     const ext = path.extname(file).toLowerCase();
     if (ext !== ".html" && ext !== ".png") continue;
