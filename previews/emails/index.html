@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>YokaMart — Email previews (42 templates)</title>
+<link rel="icon" href="favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#191725; --soft:#5d5973; --muted:#8a86a0; --brand:#522e91; --brand-mid:#6d45b8; --paper:#f4f2f9; --card:#ffffff; --line:#e7e2f2; --gold:#f3d45f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+  header { background:#ffffff; border-bottom:1px solid var(--line); padding:26px 28px 24px; position:relative; overflow:hidden; }
+  header::before { content:""; position:absolute; inset:0 0 auto 0; height:5px; background:linear-gradient(90deg,var(--brand) 0%,var(--brand) 82%,var(--gold) 82%,var(--gold) 100%); }
+  header .inner { max-width:1480px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:20px; }
+  .brand-logo { display:block; height:38px; width:auto; }
+  header h1 { margin:18px 0 8px; font-size:clamp(26px, 3vw, 38px); letter-spacing:-.04em; line-height:1.04; }
+  header h1 em { font-family:"Instrument Serif", Georgia, serif; font-weight:400; font-style:italic; color:var(--brand); letter-spacing:-.02em; }
+  header p { margin:0; max-width:740px; color:var(--soft); font-size:13px; line-height:1.68; }
+  .stats { display:flex; flex-wrap:wrap; gap:8px; }
+  .stat { border:1px solid var(--line); background:var(--paper); border-radius:999px; padding:8px 13px; font-size:10.5px; font-weight:800; color:var(--brand); letter-spacing:.03em; }
+  main { max-width:1480px; margin:0 auto; padding:26px 28px 64px; }
+  .toolbar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:8px; }
+  .toolbar input { flex:1; min-width:240px; height:46px; border-radius:14px; border:1px solid var(--line); background:#fff; padding:0 15px; font:inherit; font-size:12.5px; font-weight:600; color:var(--ink); outline:none; box-shadow:0 16px 36px -30px rgba(52,30,110,.55); }
+  .toolbar input:focus { border-color:var(--brand-mid); box-shadow:0 0 0 4px rgba(109,69,184,.12); }
+  .chips { display:flex; flex-wrap:wrap; gap:7px; }
+  .chip { border:1px solid var(--line); background:#fff; color:var(--soft); border-radius:999px; padding:8px 13px; font:inherit; font-size:10.5px; font-weight:800; cursor:pointer; transition:.18s; }
+  .chip:hover { border-color:rgba(82,46,145,.35); color:var(--brand); }
+  .chip.active { background:var(--brand); border-color:var(--brand); color:#fff; }
+  h2.group-title { margin:36px 0 15px; font-size:16px; font-weight:800; letter-spacing:-.01em; color:var(--ink); display:flex; align-items:center; gap:9px; }
+  h2.group-title span { font-size:10px; font-weight:800; color:var(--brand); background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px 9px; }
+  .grid { display:grid; gap:20px; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:22px; padding:12px; display:flex; flex-direction:column; min-width:0; box-shadow:0 24px 48px -38px rgba(52,30,110,.5); transition:transform .2s, box-shadow .2s; }
+  .card:hover { transform:translateY(-2px); box-shadow:0 30px 56px -38px rgba(52,30,110,.55); }
+  .card[hidden], .group[hidden] { display:none; }
+  .shot { display:block; border-radius:15px; border:1px solid var(--line); overflow:hidden; background:var(--paper); max-height:300px; }
+  .shot img { display:block; width:100%; height:auto; }
+  .meta { display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin:12px 2px 0; }
+  .pill { border-radius:999px; padding:4px 9px; font-size:8.5px; font-weight:800; letter-spacing:.07em; text-transform:uppercase; }
+  .pill.tx { background:#e9f7f0; color:#0a6b4e; }
+  .pill.mk { background:#fff4d6; color:#7a5607; }
+  .cat { font-size:9.5px; font-weight:700; color:var(--muted); }
+  .card h3 { margin:9px 2px 0; font-size:14.5px; font-weight:800; letter-spacing:-.01em; color:var(--ink); }
+  .card p { margin:5px 2px 0; font-size:10.5px; line-height:1.58; color:var(--soft); }
+  .card p strong { color:var(--ink); font-weight:800; }
+  .card .subject { color:var(--brand); }
+  .links { display:flex; align-items:center; gap:12px; margin:13px 2px 2px; padding-top:11px; border-top:1px solid var(--line); font-size:10px; font-weight:800; }
+  .links a { color:var(--brand); text-decoration:none; }
+  .links a:hover { text-decoration:underline; }
+  .links .id { margin-left:auto; font-family:Consolas, monospace; font-size:9px; font-weight:600; color:var(--muted); }
+  .empty { padding:40px; text-align:center; color:var(--muted); font-size:13px; font-weight:600; }
+  footer { margin-top:44px; padding:26px 28px; background:var(--ink); color:rgba(255,255,255,.5); font-size:11px; line-height:1.65; }
+  footer .foot { max-width:1480px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; }
+  footer img { height:26px; width:auto; display:block; }
+  footer code { color:rgba(255,255,255,.75); }
+  @media (max-width:640px) { header { padding:22px 18px 20px; } main { padding:20px 16px 48px; } .grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="inner">
+    <div>
+      <img class="brand-logo" src="yokomart-wordmark.png" alt="YokaMart" />
+      <h1>Every email, <em>previewed.</em></h1>
+      <p>42 modern YokaMart email templates — account security, seller onboarding, orders, payments, returns, marketing and support — each with the original YokaMart logo, refined header and footer, email-preferences link and unsubscribe link.</p>
+    </div>
+    <div class="stats">
+      <span class="stat">42 templates</span>
+      <span class="stat">4 categories</span>
+      <span class="stat">Original YokaMart logo</span>
+      <span class="stat">Offline gallery</span>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search all 42 emails by name, subject, trigger or category…" aria-label="Search emails" />
+    <div class="chips" id="chips"></div>
+  </div>
+  <div id="groups">
+    <section class="group" data-cat="Account &amp; security">
+      <h2 class="group-title">Account &amp; security <span>9 templates</span></h2>
+      <div class="grid">
+      <article class="card" data-search="customer welcome welcome to yokamart, alex welcomes a new shopper with what their account unlocks, 15% welcome code and a shop cta. sign up → customer immediately after a customer creates an account account &amp; security">
+        <a class="shot" href="customer_welcome.html" target="_blank" rel="noreferrer">
+          <img src="customer_welcome.png" alt="Customer welcome email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Account &amp; security</span>
+        </div>
+        <h3>Customer welcome</h3>
+        <p class="subject"><strong>Subject:</strong> Welcome to YokaMart, Alex</p>
+        <p class="desc">Welcomes a new shopper with what their account unlocks, 15% welcome code and a shop CTA.</p>
+        <p class="when"><strong>When:</strong> Immediately after a customer creates an account</p>
+        <p class="trigger"><strong>Trigger:</strong> Sign up → Customer</p>
+        <div class="links"><a href="customer_welcome.html" target="_blank" rel="noreferrer">Open HTML</a><a href="customer_welcome.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">customer_welcome</span></div>
+      </article>
+      <article class="card" data-search="verify email code your yokamart verification code: 482913 6-digit verification code for new shopper accounts and email confirmation reminders. sign up → customer / resend verification when a customer signs up or requests a new verification code account &amp; security">
+        <a class="shot" href="verify_email.html" target="_blank" rel="noreferrer">
+          <img src="verify_email.png" alt="Verify email code email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Account &amp; security</span>
+        </div>
+        <h3>Verify email code</h3>
+        <p class="subject"><strong>Subject:</strong> Your YokaMart verification code: 482913</p>
+        <p class="desc">6-digit verification code for new shopper accounts and email confirmation reminders.</p>
+        <p class="when"><strong>When:</strong> When a customer signs up or requests a new verification code</p>
+        <p class="trigger"><strong>Trigger:</strong> Sign up → Customer / Resend verification</p>
+        <div class="links"><a href="verify_email.html" target="_blank" rel="noreferrer">Open HTML</a><a href="verify_email.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">verify_email</span></div>
+      </article>
+      <article class="card" data-search="new sign-in alert new sign-in to your yokamart account security notice with device, location and one-tap password reset if the sign-in wasn&#39;t recognised. login / social login after a successful customer or store-owner sign-in account &amp; security">
+        <a class="shot" href="login_alert.html" target="_blank" rel="noreferrer">
+          <img src="login_alert.png" alt="New sign-in alert email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Account &amp; security</span>
+        </div>
+        <h3>New sign-in alert</h3>
+        <p class="subject"><strong>Subject:</strong> New sign-in to your YokaMart account</p>
+        <p class="desc">Security notice with device, location and one-tap password reset if the sign-in wasn&#39;t recognised.</p>
+        <p class="when"><strong>When:</strong> After a successful customer or store-owner sign-in</p>
+        <p class="trigger"><strong>Trigger:</strong> Login / social login</p>
+        <div class="links"><a href="login_alert.html" target="_blank" rel="noreferrer">Open HTML</a><a href="login_alert.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">login_alert</span></div>
+      </article>
+      <article class="card" data-search="password reset reset your yokamart password secure reset link with expiry, request details and instructions if the request wasn&#39;t made by the user. forgot password when a shopper or store owner clicks forgot password account &amp; security">
+        <a class="shot" href="password_reset.html" target="_blank" rel="noreferrer">
+          <img src="password_reset.png" alt="Password reset email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Account &amp; security</span>
+        </div>
+        <h3>Password reset</h3>
+        <p class="subject"><strong>Subject:</strong> Reset your YokaMart password</p>
+        <p class="desc">Secure reset link with expiry, request details and instructions if the request wasn&#39;t made by the user.</p>
+        <p class="when"><strong>When:</strong> When a shopper or store owner clicks Forgot Password</p>
+        <p class="trigger"><strong>Trigger:</strong> Forgot Password</p>
+        <div class="links"><a href="password_reset.html" target="_blank" rel="noreferrer">Open HTML</a><a href="password_reset.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">password_reset</span></div>
+      </article>
+      <article class="card" data-search="password changed your yokamart password was changed confirmation that the password changed, with device/time details and emergency reset cta. account → password &amp; security after a customer updates their password account &amp; security">
+        <a class="shot" href="password_changed.html" target="_blank" rel="noreferrer">
+          <img src="password_changed.png" alt="Password changed email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Account &amp; security</span>
+        </div>
+        <h3>Password changed</h3>
+        <p class="subject"><strong>Subject:</strong> Your YokaMart password was changed</p>
+        <p class="desc">Confirmation that the password changed, with device/time details and emergency reset CTA.</p>
+        <p class="when"><strong>When:</strong> After a customer updates their password</p>
+        <p class="trigger"><strong>Trigger:</strong> Account → Password &amp; security</p>
+        <div class="links"><a href="password_changed.html" target="_blank" rel="noreferrer">Open HTML</a><a href="password_changed.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">password_changed</span></div>
+      </article>
+      <article class="card" data-search="email address updated your yokamart email address was updated notifies both the previous and the new address when the account email changes. account → edit details after saving a new email in account → details account &amp; security">
+        <a class="shot" href="email_changed.html" target="_blank" rel="noreferrer">
+          <img src="email_changed.png" alt="Email address updated email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Account &amp; security</span>
+        </div>
+        <h3>Email address updated</h3>
+        <p class="subject"><strong>Subject:</strong> Your YokaMart email address was updated</p>
+        <p class="desc">Notifies both the previous and the new address when the account email changes.</p>
+        <p class="when"><strong>When:</strong> After saving a new email in Account → Details</p>
+        <p class="trigger"><strong>Trigger:</strong> Account → Edit details</p>
+        <div class="links"><a href="email_changed.html" target="_blank" rel="noreferrer">Open HTML</a><a href="email_changed.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">email_changed</span></div>
+      </article>
+      <article class="card" data-search="email preferences updated your email preferences were updated summary of opted-in and opted-out email topics after preferences are saved. account → preferences / email preferences page when preferences are saved in account or the email preferences page account &amp; security">
+        <a class="shot" href="email_preferences.html" target="_blank" rel="noreferrer">
+          <img src="email_preferences.png" alt="Email preferences updated email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill mk">Marketing</span>
+          <span class="cat">Account &amp; security</span>
+        </div>
+        <h3>Email preferences updated</h3>
+        <p class="subject"><strong>Subject:</strong> Your email preferences were updated</p>
+        <p class="desc">Summary of opted-in and opted-out email topics after preferences are saved.</p>
+        <p class="when"><strong>When:</strong> When preferences are saved in Account or the Email Preferences page</p>
+        <p class="trigger"><strong>Trigger:</strong> Account → Preferences / Email preferences page</p>
+        <div class="links"><a href="email_preferences.html" target="_blank" rel="noreferrer">Open HTML</a><a href="email_preferences.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">email_preferences</span></div>
+      </article>
+      <article class="card" data-search="unsubscribe confirmation you&#39;ve been unsubscribed from yokamart emails confirms removal from marketing lists while making clear that receipts and security emails still arrive. email preferences → unsubscribe when the shopper unsubscribes from marketing emails account &amp; security">
+        <a class="shot" href="unsubscribe.html" target="_blank" rel="noreferrer">
+          <img src="unsubscribe.png" alt="Unsubscribe confirmation email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill mk">Marketing</span>
+          <span class="cat">Account &amp; security</span>
+        </div>
+        <h3>Unsubscribe confirmation</h3>
+        <p class="subject"><strong>Subject:</strong> You&#39;ve been unsubscribed from YokaMart emails</p>
+        <p class="desc">Confirms removal from marketing lists while making clear that receipts and security emails still arrive.</p>
+        <p class="when"><strong>When:</strong> When the shopper unsubscribes from marketing emails</p>
+        <p class="trigger"><strong>Trigger:</strong> Email preferences → Unsubscribe</p>
+        <div class="links"><a href="unsubscribe.html" target="_blank" rel="noreferrer">Open HTML</a><a href="unsubscribe.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">unsubscribe</span></div>
+      </article>
+      <article class="card" data-search="account closed your yokamart account has been closed final confirmation for a closed account with data retention grace period and support link. account closure request when a shopper permanently closes their account account &amp; security">
+        <a class="shot" href="account_closed.html" target="_blank" rel="noreferrer">
+          <img src="account_closed.png" alt="Account closed email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Account &amp; security</span>
+        </div>
+        <h3>Account closed</h3>
+        <p class="subject"><strong>Subject:</strong> Your YokaMart account has been closed</p>
+        <p class="desc">Final confirmation for a closed account with data retention grace period and support link.</p>
+        <p class="when"><strong>When:</strong> When a shopper permanently closes their account</p>
+        <p class="trigger"><strong>Trigger:</strong> Account closure request</p>
+        <div class="links"><a href="account_closed.html" target="_blank" rel="noreferrer">Open HTML</a><a href="account_closed.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">account_closed</span></div>
+      </article>
+      </div>
+    </section>
+    <section class="group" data-cat="Store &amp; seller">
+      <h2 class="group-title">Store &amp; seller <span>11 templates</span></h2>
+      <div class="grid">
+      <article class="card" data-search="seller owner welcome welcome to merchant studio, alex welcomes a new store owner and points them to the next verification step in merchant studio. sign up → store owner when a store owner creates their sign-in details store &amp; seller">
+        <a class="shot" href="seller_welcome.html" target="_blank" rel="noreferrer">
+          <img src="seller_welcome.png" alt="Seller owner welcome email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Store &amp; seller</span>
+        </div>
+        <h3>Seller owner welcome</h3>
+        <p class="subject"><strong>Subject:</strong> Welcome to Merchant Studio, Alex</p>
+        <p class="desc">Welcomes a new store owner and points them to the next verification step in Merchant Studio.</p>
+        <p class="when"><strong>When:</strong> When a store owner creates their sign-in details</p>
+        <p class="trigger"><strong>Trigger:</strong> Sign up → Store owner</p>
+        <div class="links"><a href="seller_welcome.html" target="_blank" rel="noreferrer">Open HTML</a><a href="seller_welcome.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">seller_welcome</span></div>
+      </article>
+      <article class="card" data-search="seller verification code your yoka store verification code: 482913 6-digit code sent when a seller verifies their email and phone during registration. store registration → step 2 verification when a seller clicks send verification code store &amp; seller">
+        <a class="shot" href="seller_verify_email.html" target="_blank" rel="noreferrer">
+          <img src="seller_verify_email.png" alt="Seller verification code email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Store &amp; seller</span>
+        </div>
+        <h3>Seller verification code</h3>
+        <p class="subject"><strong>Subject:</strong> Your Yoka Store verification code: 482913</p>
+        <p class="desc">6-digit code sent when a seller verifies their email and phone during registration.</p>
+        <p class="when"><strong>When:</strong> When a seller clicks Send verification code</p>
+        <p class="trigger"><strong>Trigger:</strong> Store registration → Step 2 verification</p>
+        <div class="links"><a href="seller_verify_email.html" target="_blank" rel="noreferrer">Open HTML</a><a href="seller_verify_email.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">seller_verify_email</span></div>
+      </article>
+      <article class="card" data-search="store application received we received your yoka store application — yokamart acknowledges a seller&#39;s store application with studio details and the review timeline. store registration submitted when a store application is submitted for review store &amp; seller">
+        <a class="shot" href="store_application_received.html" target="_blank" rel="noreferrer">
+          <img src="store_application_received.png" alt="Store application received email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Store &amp; seller</span>
+        </div>
+        <h3>Store application received</h3>
+        <p class="subject"><strong>Subject:</strong> We received your Yoka Store application — YokaMart</p>
+        <p class="desc">Acknowledges a seller&#39;s store application with studio details and the review timeline.</p>
+        <p class="when"><strong>When:</strong> When a store application is submitted for review</p>
+        <p class="trigger"><strong>Trigger:</strong> Store registration submitted</p>
+        <div class="links"><a href="store_application_received.html" target="_blank" rel="noreferrer">Open HTML</a><a href="store_application_received.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">store_application_received</span></div>
+      </article>
+      <article class="card" data-search="store registration approved your store is verified — yokamart is ready verified seller confirmation with the unique admin workspace url, plan and launch checklist. store registration complete when seller verification passes and the store workspace is created store &amp; seller">
+        <a class="shot" href="store_registration_approved.html" target="_blank" rel="noreferrer">
+          <img src="store_registration_approved.png" alt="Store registration approved email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Store &amp; seller</span>
+        </div>
+        <h3>Store registration approved</h3>
+        <p class="subject"><strong>Subject:</strong> Your store is verified — YokaMart is ready</p>
+        <p class="desc">Verified seller confirmation with the unique admin workspace URL, plan and launch checklist.</p>
+        <p class="when"><strong>When:</strong> When seller verification passes and the store workspace is created</p>
+        <p class="trigger"><strong>Trigger:</strong> Store registration complete</p>
+        <div class="links"><a href="store_registration_approved.html" target="_blank" rel="noreferrer">Open HTML</a><a href="store_registration_approved.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">store_registration_approved</span></div>
+      </article>
+      <article class="card" data-search="store launched your yoka store is live — yokamart celebrates a store going live with storefront link, product count, plan and sharing tips. store builder → create my store when launch store is completed in the store builder store &amp; seller">
+        <a class="shot" href="store_launched.html" target="_blank" rel="noreferrer">
+          <img src="store_launched.png" alt="Store launched email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Store &amp; seller</span>
+        </div>
+        <h3>Store launched</h3>
+        <p class="subject"><strong>Subject:</strong> Your Yoka Store is live — YokaMart</p>
+        <p class="desc">Celebrates a store going live with storefront link, product count, plan and sharing tips.</p>
+        <p class="when"><strong>When:</strong> When Launch store is completed in the Store builder</p>
+        <p class="trigger"><strong>Trigger:</strong> Store builder → Create my store</p>
+        <div class="links"><a href="store_launched.html" target="_blank" rel="noreferrer">Open HTML</a><a href="store_launched.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">store_launched</span></div>
+      </article>
+      <article class="card" data-search="store review approved platform review approved for yokamart platform-owner review approval notice with guidelines confirmation. platform admin → approve when the main administrator marks a store as approved store &amp; seller">
+        <a class="shot" href="store_review_approved.html" target="_blank" rel="noreferrer">
+          <img src="store_review_approved.png" alt="Store review approved email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Store &amp; seller</span>
+        </div>
+        <h3>Store review approved</h3>
+        <p class="subject"><strong>Subject:</strong> Platform review approved for YokaMart</p>
+        <p class="desc">Platform-owner review approval notice with guidelines confirmation.</p>
+        <p class="when"><strong>When:</strong> When the main administrator marks a store as Approved</p>
+        <p class="trigger"><strong>Trigger:</strong> Platform admin → Approve</p>
+        <div class="links"><a href="store_review_approved.html" target="_blank" rel="noreferrer">Open HTML</a><a href="store_review_approved.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">store_review_approved</span></div>
+      </article>
+      <article class="card" data-search="store review flagged action needed: review update for yokamart action-required notice when the platform flags a store for guideline follow-up. platform admin → flag when the main administrator flags a store store &amp; seller">
+        <a class="shot" href="store_review_flagged.html" target="_blank" rel="noreferrer">
+          <img src="store_review_flagged.png" alt="Store review flagged email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Store &amp; seller</span>
+        </div>
+        <h3>Store review flagged</h3>
+        <p class="subject"><strong>Subject:</strong> Action needed: review update for YokaMart</p>
+        <p class="desc">Action-required notice when the platform flags a store for guideline follow-up.</p>
+        <p class="when"><strong>When:</strong> When the main administrator flags a store</p>
+        <p class="trigger"><strong>Trigger:</strong> Platform admin → Flag</p>
+        <div class="links"><a href="store_review_flagged.html" target="_blank" rel="noreferrer">Open HTML</a><a href="store_review_flagged.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">store_review_flagged</span></div>
+      </article>
+      <article class="card" data-search="new sale alert (merchant) new sale · $264.88 — order #ym-48580 instant merchant email for every paid order with customer, item, total and a quick view-order cta. checkout paid / payment webhook when an order is paid store &amp; seller">
+        <a class="shot" href="new_sale_alert.html" target="_blank" rel="noreferrer">
+          <img src="new_sale_alert.png" alt="New sale alert (merchant) email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Store &amp; seller</span>
+        </div>
+        <h3>New sale alert (merchant)</h3>
+        <p class="subject"><strong>Subject:</strong> New sale · $264.88 — order #YM-48580</p>
+        <p class="desc">Instant merchant email for every paid order with customer, item, total and a quick view-order CTA.</p>
+        <p class="when"><strong>When:</strong> When an order is paid</p>
+        <p class="trigger"><strong>Trigger:</strong> Checkout paid / payment webhook</p>
+        <div class="links"><a href="new_sale_alert.html" target="_blank" rel="noreferrer">Open HTML</a><a href="new_sale_alert.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">new_sale_alert</span></div>
+      </article>
+      <article class="card" data-search="low stock alert low stock alert: pulse studio headphones merchant warning when a popular product drops to or below its restock threshold. product update / stock threshold when product inventory falls to 10 units or fewer store &amp; seller">
+        <a class="shot" href="low_stock_alert.html" target="_blank" rel="noreferrer">
+          <img src="low_stock_alert.png" alt="Low stock alert email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Store &amp; seller</span>
+        </div>
+        <h3>Low stock alert</h3>
+        <p class="subject"><strong>Subject:</strong> Low stock alert: Pulse Studio Headphones</p>
+        <p class="desc">Merchant warning when a popular product drops to or below its restock threshold.</p>
+        <p class="when"><strong>When:</strong> When product inventory falls to 10 units or fewer</p>
+        <p class="trigger"><strong>Trigger:</strong> Product update / stock threshold</p>
+        <div class="links"><a href="low_stock_alert.html" target="_blank" rel="noreferrer">Open HTML</a><a href="low_stock_alert.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">low_stock_alert</span></div>
+      </article>
+      <article class="card" data-search="payout sent payout sent · $3,420.00 merchant payout confirmation with amount, bank destination, period and arrival estimate. payout run / payout confirmation when a store payout is sent to the bank store &amp; seller">
+        <a class="shot" href="payout_sent.html" target="_blank" rel="noreferrer">
+          <img src="payout_sent.png" alt="Payout sent email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Store &amp; seller</span>
+        </div>
+        <h3>Payout sent</h3>
+        <p class="subject"><strong>Subject:</strong> Payout sent · $3,420.00</p>
+        <p class="desc">Merchant payout confirmation with amount, bank destination, period and arrival estimate.</p>
+        <p class="when"><strong>When:</strong> When a store payout is sent to the bank</p>
+        <p class="trigger"><strong>Trigger:</strong> Payout run / payout confirmation</p>
+        <div class="links"><a href="payout_sent.html" target="_blank" rel="noreferrer">Open HTML</a><a href="payout_sent.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">payout_sent</span></div>
+      </article>
+      <article class="card" data-search="plan updated / billing receipt your yokamart plan is now merchant pro plan change confirmation with billing cycle, price, renewal date and included benefits. store builder launch / plan change when a store changes plan or switches monthly/yearly billing store &amp; seller">
+        <a class="shot" href="plan_updated.html" target="_blank" rel="noreferrer">
+          <img src="plan_updated.png" alt="Plan updated / billing receipt email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Store &amp; seller</span>
+        </div>
+        <h3>Plan updated / billing receipt</h3>
+        <p class="subject"><strong>Subject:</strong> Your YokaMart plan is now Merchant Pro</p>
+        <p class="desc">Plan change confirmation with billing cycle, price, renewal date and included benefits.</p>
+        <p class="when"><strong>When:</strong> When a store changes plan or switches monthly/yearly billing</p>
+        <p class="trigger"><strong>Trigger:</strong> Store builder launch / plan change</p>
+        <div class="links"><a href="plan_updated.html" target="_blank" rel="noreferrer">Open HTML</a><a href="plan_updated.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">plan_updated</span></div>
+      </article>
+      </div>
+    </section>
+    <section class="group" data-cat="Orders &amp; payments">
+      <h2 class="group-title">Orders &amp; payments <span>17 templates</span></h2>
+      <div class="grid">
+      <article class="card" data-search="order confirmation order ym-48580 confirmed full order confirmation with itemised summary, totals, delivery address and tracking cta. checkout → payment successful immediately after checkout payment succeeds orders &amp; payments">
+        <a class="shot" href="order_confirmation.html" target="_blank" rel="noreferrer">
+          <img src="order_confirmation.png" alt="Order confirmation email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Order confirmation</h3>
+        <p class="subject"><strong>Subject:</strong> Order YM-48580 confirmed</p>
+        <p class="desc">Full order confirmation with itemised summary, totals, delivery address and tracking CTA.</p>
+        <p class="when"><strong>When:</strong> Immediately after checkout payment succeeds</p>
+        <p class="trigger"><strong>Trigger:</strong> Checkout → Payment successful</p>
+        <div class="links"><a href="order_confirmation.html" target="_blank" rel="noreferrer">Open HTML</a><a href="order_confirmation.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">order_confirmation</span></div>
+      </article>
+      <article class="card" data-search="payment receipt payment receipt for order ym-48580 official payment receipt with amount paid, method, transaction id and invoice summary. checkout paid / payment webhook when a payment is successfully captured orders &amp; payments">
+        <a class="shot" href="payment_receipt.html" target="_blank" rel="noreferrer">
+          <img src="payment_receipt.png" alt="Payment receipt email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Payment receipt</h3>
+        <p class="subject"><strong>Subject:</strong> Payment receipt for order YM-48580</p>
+        <p class="desc">Official payment receipt with amount paid, method, transaction ID and invoice summary.</p>
+        <p class="when"><strong>When:</strong> When a payment is successfully captured</p>
+        <p class="trigger"><strong>Trigger:</strong> Checkout paid / payment webhook</p>
+        <div class="links"><a href="payment_receipt.html" target="_blank" rel="noreferrer">Open HTML</a><a href="payment_receipt.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">payment_receipt</span></div>
+      </article>
+      <article class="card" data-search="payment pending payment pending for order ym-48580 instructions when payment is awaiting bank transfer or cash on delivery confirmation. bank transfer checkout / cash on delivery when an order payment is pending / awaiting collection orders &amp; payments">
+        <a class="shot" href="payment_pending.html" target="_blank" rel="noreferrer">
+          <img src="payment_pending.png" alt="Payment pending email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Payment pending</h3>
+        <p class="subject"><strong>Subject:</strong> Payment pending for order YM-48580</p>
+        <p class="desc">Instructions when payment is awaiting bank transfer or cash on delivery confirmation.</p>
+        <p class="when"><strong>When:</strong> When an order payment is pending / awaiting collection</p>
+        <p class="trigger"><strong>Trigger:</strong> Bank transfer checkout / Cash on Delivery</p>
+        <div class="links"><a href="payment_pending.html" target="_blank" rel="noreferrer">Open HTML</a><a href="payment_pending.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">payment_pending</span></div>
+      </article>
+      <article class="card" data-search="payment failed payment failed for order ym-48580 clear failure reason with retry cta and reassurance that the bag is saved. failed payment / payment webhook when a payment attempt fails or is declined orders &amp; payments">
+        <a class="shot" href="payment_failed.html" target="_blank" rel="noreferrer">
+          <img src="payment_failed.png" alt="Payment failed email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Payment failed</h3>
+        <p class="subject"><strong>Subject:</strong> Payment failed for order YM-48580</p>
+        <p class="desc">Clear failure reason with retry CTA and reassurance that the bag is saved.</p>
+        <p class="when"><strong>When:</strong> When a payment attempt fails or is declined</p>
+        <p class="trigger"><strong>Trigger:</strong> Failed payment / payment webhook</p>
+        <div class="links"><a href="payment_failed.html" target="_blank" rel="noreferrer">Open HTML</a><a href="payment_failed.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">payment_failed</span></div>
+      </article>
+      <article class="card" data-search="order processing we&#39;re preparing order ym-48580 fulfilment update letting the customer know the order is being packed and what happens next. orders → status: processing when the store moves an order to processing orders &amp; payments">
+        <a class="shot" href="order_processing.html" target="_blank" rel="noreferrer">
+          <img src="order_processing.png" alt="Order processing email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Order processing</h3>
+        <p class="subject"><strong>Subject:</strong> We&#39;re preparing order YM-48580</p>
+        <p class="desc">Fulfilment update letting the customer know the order is being packed and what happens next.</p>
+        <p class="when"><strong>When:</strong> When the store moves an order to Processing</p>
+        <p class="trigger"><strong>Trigger:</strong> Orders → Status: Processing</p>
+        <div class="links"><a href="order_processing.html" target="_blank" rel="noreferrer">Open HTML</a><a href="order_processing.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">order_processing</span></div>
+      </article>
+      <article class="card" data-search="order shipped / dispatched order ym-48580 has shipped dispatch notice with carrier, tracking number, eta and a progress timeline. orders → status: shipped when the store marks an order as shipped orders &amp; payments">
+        <a class="shot" href="order_shipped.html" target="_blank" rel="noreferrer">
+          <img src="order_shipped.png" alt="Order shipped / dispatched email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Order shipped / dispatched</h3>
+        <p class="subject"><strong>Subject:</strong> Order YM-48580 has shipped</p>
+        <p class="desc">Dispatch notice with carrier, tracking number, ETA and a progress timeline.</p>
+        <p class="when"><strong>When:</strong> When the store marks an order as Shipped</p>
+        <p class="trigger"><strong>Trigger:</strong> Orders → Status: Shipped</p>
+        <div class="links"><a href="order_shipped.html" target="_blank" rel="noreferrer">Open HTML</a><a href="order_shipped.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">order_shipped</span></div>
+      </article>
+      <article class="card" data-search="out for delivery out for delivery: order ym-48580 delivery-day notice with courier name, time window and address. shipping → out for delivery when the parcel is with the courier for delivery today orders &amp; payments">
+        <a class="shot" href="order_out_for_delivery.html" target="_blank" rel="noreferrer">
+          <img src="order_out_for_delivery.png" alt="Out for delivery email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Out for delivery</h3>
+        <p class="subject"><strong>Subject:</strong> Out for delivery: order YM-48580</p>
+        <p class="desc">Delivery-day notice with courier name, time window and address.</p>
+        <p class="when"><strong>When:</strong> When the parcel is with the courier for delivery today</p>
+        <p class="trigger"><strong>Trigger:</strong> Shipping → Out for delivery</p>
+        <div class="links"><a href="order_out_for_delivery.html" target="_blank" rel="noreferrer">Open HTML</a><a href="order_out_for_delivery.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">order_out_for_delivery</span></div>
+      </article>
+      <article class="card" data-search="order delivered + review request delivered: order ym-48580 — enjoy! delivery confirmation with signed-by details and a review cta. orders → status: delivered when the store marks an order as delivered orders &amp; payments">
+        <a class="shot" href="order_delivered.html" target="_blank" rel="noreferrer">
+          <img src="order_delivered.png" alt="Order delivered + review request email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Order delivered + review request</h3>
+        <p class="subject"><strong>Subject:</strong> Delivered: order YM-48580 — enjoy!</p>
+        <p class="desc">Delivery confirmation with signed-by details and a review CTA.</p>
+        <p class="when"><strong>When:</strong> When the store marks an order as Delivered</p>
+        <p class="trigger"><strong>Trigger:</strong> Orders → Status: Delivered</p>
+        <div class="links"><a href="order_delivered.html" target="_blank" rel="noreferrer">Open HTML</a><a href="order_delivered.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">order_delivered</span></div>
+      </article>
+      <article class="card" data-search="order cancelled order ym-48580 cancelled cancellation notice with reason, item list and refund status/next steps. orders → status: cancelled when an order is cancelled by the customer or store orders &amp; payments">
+        <a class="shot" href="order_cancelled.html" target="_blank" rel="noreferrer">
+          <img src="order_cancelled.png" alt="Order cancelled email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Order cancelled</h3>
+        <p class="subject"><strong>Subject:</strong> Order YM-48580 cancelled</p>
+        <p class="desc">Cancellation notice with reason, item list and refund status/next steps.</p>
+        <p class="when"><strong>When:</strong> When an order is cancelled by the customer or store</p>
+        <p class="trigger"><strong>Trigger:</strong> Orders → Status: Cancelled</p>
+        <div class="links"><a href="order_cancelled.html" target="_blank" rel="noreferrer">Open HTML</a><a href="order_cancelled.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">order_cancelled</span></div>
+      </article>
+      <article class="card" data-search="refund processed refund processed for order ym-48580 refund confirmation with amount, destination, reference and expected arrival window. orders → status: refunded when an order is refunded orders &amp; payments">
+        <a class="shot" href="order_refunded.html" target="_blank" rel="noreferrer">
+          <img src="order_refunded.png" alt="Refund processed email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Refund processed</h3>
+        <p class="subject"><strong>Subject:</strong> Refund processed for order YM-48580</p>
+        <p class="desc">Refund confirmation with amount, destination, reference and expected arrival window.</p>
+        <p class="when"><strong>When:</strong> When an order is refunded</p>
+        <p class="trigger"><strong>Trigger:</strong> Orders → Status: Refunded</p>
+        <div class="links"><a href="order_refunded.html" target="_blank" rel="noreferrer">Open HTML</a><a href="order_refunded.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">order_refunded</span></div>
+      </article>
+      <article class="card" data-search="return request received return request received for order ym-48580 acknowledges a return request with rma number, return window, items and the drop-off steps ahead. account → start a return when a shopper starts a return from their account orders &amp; payments">
+        <a class="shot" href="return_requested.html" target="_blank" rel="noreferrer">
+          <img src="return_requested.png" alt="Return request received email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Return request received</h3>
+        <p class="subject"><strong>Subject:</strong> Return request received for order YM-48580</p>
+        <p class="desc">Acknowledges a return request with RMA number, return window, items and the drop-off steps ahead.</p>
+        <p class="when"><strong>When:</strong> When a shopper starts a return from their account</p>
+        <p class="trigger"><strong>Trigger:</strong> Account → Start a return</p>
+        <div class="links"><a href="return_requested.html" target="_blank" rel="noreferrer">Open HTML</a><a href="return_requested.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">return_requested</span></div>
+      </article>
+      <article class="card" data-search="return approved return approved for order ym-48580 return authorisation with rma number, items, free label and drop-off instructions. returns → approved when a return request is approved orders &amp; payments">
+        <a class="shot" href="return_approved.html" target="_blank" rel="noreferrer">
+          <img src="return_approved.png" alt="Return approved email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Return approved</h3>
+        <p class="subject"><strong>Subject:</strong> Return approved for order YM-48580</p>
+        <p class="desc">Return authorisation with RMA number, items, free label and drop-off instructions.</p>
+        <p class="when"><strong>When:</strong> When a return request is approved</p>
+        <p class="trigger"><strong>Trigger:</strong> Returns → Approved</p>
+        <div class="links"><a href="return_approved.html" target="_blank" rel="noreferrer">Open HTML</a><a href="return_approved.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">return_approved</span></div>
+      </article>
+      <article class="card" data-search="return request declined return request update for order ym-48580 clear, kind explanation when a return request can&#39;t be approved, with the reason and support next step. returns → declined when the store declines a return request orders &amp; payments">
+        <a class="shot" href="return_declined.html" target="_blank" rel="noreferrer">
+          <img src="return_declined.png" alt="Return request declined email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Return request declined</h3>
+        <p class="subject"><strong>Subject:</strong> Return request update for order YM-48580</p>
+        <p class="desc">Clear, kind explanation when a return request can&#39;t be approved, with the reason and support next step.</p>
+        <p class="when"><strong>When:</strong> When the store declines a return request</p>
+        <p class="trigger"><strong>Trigger:</strong> Returns → Declined</p>
+        <div class="links"><a href="return_declined.html" target="_blank" rel="noreferrer">Open HTML</a><a href="return_declined.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">return_declined</span></div>
+      </article>
+      <article class="card" data-search="return received we&#39;ve received your return — order ym-48580 confirms the returned parcel is back with the store, with the quality-check and refund timeline. returns → mark received when the store receives the returned parcel orders &amp; payments">
+        <a class="shot" href="return_received.html" target="_blank" rel="noreferrer">
+          <img src="return_received.png" alt="Return received email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Return received</h3>
+        <p class="subject"><strong>Subject:</strong> We&#39;ve received your return — order YM-48580</p>
+        <p class="desc">Confirms the returned parcel is back with the store, with the quality-check and refund timeline.</p>
+        <p class="when"><strong>When:</strong> When the store receives the returned parcel</p>
+        <p class="trigger"><strong>Trigger:</strong> Returns → Mark received</p>
+        <div class="links"><a href="return_received.html" target="_blank" rel="noreferrer">Open HTML</a><a href="return_received.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">return_received</span></div>
+      </article>
+      <article class="card" data-search="abandoned checkout reminder you left something in your bag friendly nudge when an item is left in the bag or checkout is abandoned, with saved items and urgency. checkout → shopper leaves with cart items when a shopper leaves checkout with items still in their bag orders &amp; payments">
+        <a class="shot" href="abandoned_checkout.html" target="_blank" rel="noreferrer">
+          <img src="abandoned_checkout.png" alt="Abandoned checkout reminder email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill mk">Marketing</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Abandoned checkout reminder</h3>
+        <p class="subject"><strong>Subject:</strong> You left something in your bag</p>
+        <p class="desc">Friendly nudge when an item is left in the bag or checkout is abandoned, with saved items and urgency.</p>
+        <p class="when"><strong>When:</strong> When a shopper leaves checkout with items still in their bag</p>
+        <p class="trigger"><strong>Trigger:</strong> Checkout → Shopper leaves with cart items</p>
+        <div class="links"><a href="abandoned_checkout.html" target="_blank" rel="noreferrer">Open HTML</a><a href="abandoned_checkout.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">abandoned_checkout</span></div>
+      </article>
+      <article class="card" data-search="back in stock alert back in stock: halo smartwatch s2 drop alert when a watched product is restocked, with price and direct product cta. inventory → back in stock when a product returns to stock for a subscribed shopper orders &amp; payments">
+        <a class="shot" href="back_in_stock.html" target="_blank" rel="noreferrer">
+          <img src="back_in_stock.png" alt="Back in stock alert email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill mk">Marketing</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Back in stock alert</h3>
+        <p class="subject"><strong>Subject:</strong> Back in stock: Halo Smartwatch S2</p>
+        <p class="desc">Drop alert when a watched product is restocked, with price and direct product CTA.</p>
+        <p class="when"><strong>When:</strong> When a product returns to stock for a subscribed shopper</p>
+        <p class="trigger"><strong>Trigger:</strong> Inventory → Back in stock</p>
+        <div class="links"><a href="back_in_stock.html" target="_blank" rel="noreferrer">Open HTML</a><a href="back_in_stock.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">back_in_stock</span></div>
+      </article>
+      <article class="card" data-search="back-in-stock watch confirmed we&#39;ll tell you when halo smartwatch s2 is back confirms a shopper is watching a sold-out product and will be emailed the moment it returns. product page → notify me when back when a shopper asks to be notified about a sold-out product orders &amp; payments">
+        <a class="shot" href="stock_watch_confirmation.html" target="_blank" rel="noreferrer">
+          <img src="stock_watch_confirmation.png" alt="Back-in-stock watch confirmed email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill mk">Marketing</span>
+          <span class="cat">Orders &amp; payments</span>
+        </div>
+        <h3>Back-in-stock watch confirmed</h3>
+        <p class="subject"><strong>Subject:</strong> We&#39;ll tell you when Halo Smartwatch S2 is back</p>
+        <p class="desc">Confirms a shopper is watching a sold-out product and will be emailed the moment it returns.</p>
+        <p class="when"><strong>When:</strong> When a shopper asks to be notified about a sold-out product</p>
+        <p class="trigger"><strong>Trigger:</strong> Product page → Notify me when back</p>
+        <div class="links"><a href="stock_watch_confirmation.html" target="_blank" rel="noreferrer">Open HTML</a><a href="stock_watch_confirmation.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">stock_watch_confirmation</span></div>
+      </article>
+      </div>
+    </section>
+    <section class="group" data-cat="Marketing &amp; support">
+      <h2 class="group-title">Marketing &amp; support <span>5 templates</span></h2>
+      <div class="grid">
+      <article class="card" data-search="newsletter welcome welcome to the list — here&#39;s 15% off newsletter opt-in confirmation with 15% welcome code, what to expect and unsubscribe link. footer → newsletter subscribe when someone subscribes from the footer newsletter form marketing &amp; support">
+        <a class="shot" href="newsletter_welcome.html" target="_blank" rel="noreferrer">
+          <img src="newsletter_welcome.png" alt="Newsletter welcome email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill mk">Marketing</span>
+          <span class="cat">Marketing &amp; support</span>
+        </div>
+        <h3>Newsletter welcome</h3>
+        <p class="subject"><strong>Subject:</strong> Welcome to the list — here&#39;s 15% off</p>
+        <p class="desc">Newsletter opt-in confirmation with 15% welcome code, what to expect and unsubscribe link.</p>
+        <p class="when"><strong>When:</strong> When someone subscribes from the footer newsletter form</p>
+        <p class="trigger"><strong>Trigger:</strong> Footer → Newsletter subscribe</p>
+        <div class="links"><a href="newsletter_welcome.html" target="_blank" rel="noreferrer">Open HTML</a><a href="newsletter_welcome.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">newsletter_welcome</span></div>
+      </article>
+      <article class="card" data-search="yoka club welcome welcome to yoka club yoka club onboarding with member perks, points balance and member-only cta. footer → join the yoka club when someone joins yoka club from the footer or account marketing &amp; support">
+        <a class="shot" href="yoka_club_welcome.html" target="_blank" rel="noreferrer">
+          <img src="yoka_club_welcome.png" alt="Yoka Club welcome email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill mk">Marketing</span>
+          <span class="cat">Marketing &amp; support</span>
+        </div>
+        <h3>Yoka Club welcome</h3>
+        <p class="subject"><strong>Subject:</strong> Welcome to Yoka Club</p>
+        <p class="desc">Yoka Club onboarding with member perks, points balance and member-only CTA.</p>
+        <p class="when"><strong>When:</strong> When someone joins Yoka Club from the footer or account</p>
+        <p class="trigger"><strong>Trigger:</strong> Footer → Join the Yoka Club</p>
+        <div class="links"><a href="yoka_club_welcome.html" target="_blank" rel="noreferrer">Open HTML</a><a href="yoka_club_welcome.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">yoka_club_welcome</span></div>
+      </article>
+      <article class="card" data-search="contact form confirmation we received your message (ym-help-4862) support ticket acknowledgement with reference, topic, message copy and response time. contact page / account → support when a shopper submits the contact form or support message marketing &amp; support">
+        <a class="shot" href="contact_confirmation.html" target="_blank" rel="noreferrer">
+          <img src="contact_confirmation.png" alt="Contact form confirmation email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Marketing &amp; support</span>
+        </div>
+        <h3>Contact form confirmation</h3>
+        <p class="subject"><strong>Subject:</strong> We received your message (YM-HELP-4862)</p>
+        <p class="desc">Support ticket acknowledgement with reference, topic, message copy and response time.</p>
+        <p class="when"><strong>When:</strong> When a shopper submits the contact form or support message</p>
+        <p class="trigger"><strong>Trigger:</strong> Contact page / Account → Support</p>
+        <div class="links"><a href="contact_confirmation.html" target="_blank" rel="noreferrer">Open HTML</a><a href="contact_confirmation.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">contact_confirmation</span></div>
+      </article>
+      <article class="card" data-search="new support request (merchant) new support request ym-help-4862: order help alerts the store owner or support inbox when a shopper sends a message or opens a support request. contact form / account → support → new ticket when a shopper submits the contact form or an account support message marketing &amp; support">
+        <a class="shot" href="support_request_alert.html" target="_blank" rel="noreferrer">
+          <img src="support_request_alert.png" alt="New support request (merchant) email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Marketing &amp; support</span>
+        </div>
+        <h3>New support request (merchant)</h3>
+        <p class="subject"><strong>Subject:</strong> New support request YM-HELP-4862: Order help</p>
+        <p class="desc">Alerts the store owner or support inbox when a shopper sends a message or opens a support request.</p>
+        <p class="when"><strong>When:</strong> When a shopper submits the contact form or an account support message</p>
+        <p class="trigger"><strong>Trigger:</strong> Contact form / Account → Support → New ticket</p>
+        <div class="links"><a href="support_request_alert.html" target="_blank" rel="noreferrer">Open HTML</a><a href="support_request_alert.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">support_request_alert</span></div>
+      </article>
+      <article class="card" data-search="support reply re: order help (ym-help-4862) human support reply threaded to the customer&#39;s ticket with ticket reference and reply cta. support → agent reply when a support agent replies to a ticket marketing &amp; support">
+        <a class="shot" href="support_reply.html" target="_blank" rel="noreferrer">
+          <img src="support_reply.png" alt="Support reply email preview" loading="lazy" />
+        </a>
+        <div class="meta">
+          <span class="pill tx">Transactional</span>
+          <span class="cat">Marketing &amp; support</span>
+        </div>
+        <h3>Support reply</h3>
+        <p class="subject"><strong>Subject:</strong> Re: Order help (YM-HELP-4862)</p>
+        <p class="desc">Human support reply threaded to the customer&#39;s ticket with ticket reference and reply CTA.</p>
+        <p class="when"><strong>When:</strong> When a support agent replies to a ticket</p>
+        <p class="trigger"><strong>Trigger:</strong> Support → Agent reply</p>
+        <div class="links"><a href="support_reply.html" target="_blank" rel="noreferrer">Open HTML</a><a href="support_reply.png" target="_blank" rel="noreferrer">Open PNG</a><span class="id">support_reply</span></div>
+      </article>
+      </div>
+    </section>
+  </div>
+  <p class="empty" id="empty" hidden>No emails match your search.</p>
+  <footer>
+    <div class="foot">
+      <img src="yokomart-wordmark-white.png" alt="YokaMart" />
+      <span>Open any card to view the full email HTML or PNG. These previews are generated from the live <code>/api/emails/templates</code> endpoint. The interactive in-app preview lives at <code>/emails</code>.</span>
+    </div>
+  </footer>
+</main>
+<script>
+  const chipsEl = document.getElementById("chips");
+  const search = document.getElementById("search");
+  const categories = ["Account & security","Store & seller","Orders & payments","Marketing & support"];
+  let active = "All";
+  for (const cat of ["All", ...categories]) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "chip" + (cat === "All" ? " active" : "");
+    b.textContent = cat === "All" ? "All (42)" : cat;
+    b.onclick = () => { active = cat; for (const chip of chipsEl.children) chip.classList.toggle("active", chip === b); apply(); };
+    chipsEl.appendChild(b);
+  }
+  function apply() {
+    const q = search.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll(".group").forEach((group) => {
+      const catOk = active === "All" || group.dataset.cat === active;
+      let visibleInGroup = 0;
+      group.querySelectorAll(".card").forEach((card) => {
+        const ok = catOk && (!q || card.dataset.search.includes(q));
+        card.hidden = !ok;
+        if (ok) visibleInGroup++;
+      });
+      group.hidden = visibleInGroup === 0;
+      shown += visibleInGroup;
+    });
+    document.getElementById("empty").hidden = shown > 0;
+  }
+  search.addEventListener("input", apply);
+</script>
+</body>
+</html>

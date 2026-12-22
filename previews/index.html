@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>YokaMart &mdash; UI Preview (Desktop + Mobile)</title>
+<link rel="icon" href="assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#191725; --ink-soft:#3d3950; --muted:#77738a; --paper:#f4f0e7; --card:#fffdf9; --line:#e6e0d4; --brand:#0e7a5f; --forest:#0e3e30; --forest-deep:#092a21; --lime:#c8f36b; --butter:#f6cf4f; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:"Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif; -webkit-font-smoothing:antialiased; }
+  a { color:inherit; }
+  .display { font-family:"Archivo Black","Arial Black",Impact,sans-serif; font-weight:400; letter-spacing:-.035em; text-transform:uppercase; line-height:.95; }
+  header.top { background:linear-gradient(135deg,#0e3e30 0%,#0b3328 55%,#092a21 100%); color:#fff; padding:22px 0 0; position:relative; overflow:hidden; }
+  header.top::after { content:""; position:absolute; right:-80px; top:-90px; width:260px; height:260px; border-radius:50%; border:1px solid rgba(255,255,255,.12); }
+  .top-inner { max-width:1500px; margin:0 auto; padding:0 28px; display:flex; flex-wrap:wrap; align-items:center; gap:22px 36px; position:relative; z-index:1; }
+  .top-logo { height:34px; width:auto; display:block; }
+  .top-copy { flex:1; min-width:260px; }
+  .tag { display:inline-flex; align-items:center; gap:8px; border-radius:999px; background:rgba(255,255,255,.1); color:var(--lime); padding:6px 13px; font-size:10.5px; font-weight:800; letter-spacing:.13em; text-transform:uppercase; }
+  .tag i { width:6px; height:6px; border-radius:50%; background:var(--lime); display:inline-block; }
+  .top-copy h1 { margin:12px 0 6px; font-size:clamp(26px,3vw,40px); color:#fff; }
+  .top-copy p { margin:0; color:rgba(255,255,255,.62); font-size:13px; max-width:660px; line-height:1.6; }
+  .top-actions { display:flex; flex-wrap:wrap; gap:10px; align-items:center; }
+  .btn { appearance:none; border:1px solid rgba(255,255,255,.2); background:rgba(255,255,255,.06); color:#fff; border-radius:999px; padding:11px 20px; font:inherit; font-size:12px; font-weight:800; cursor:pointer; text-decoration:none; display:inline-flex; align-items:center; gap:7px; transition:.2s; }
+  .btn:hover { background:rgba(255,255,255,.14); }
+  .btn.active { background:var(--lime); border-color:var(--lime); color:var(--forest-deep); }
+  .btn.light { background:#fff; border-color:#fff; color:var(--ink); }
+  .top-wave { display:block; width:100%; height:52px; margin-top:20px; }
+  main { max-width:1500px; margin:0 auto; padding:34px 28px 60px; }
+  .view { display:none; }
+  .view.active { display:block; animation:fade .28s ease both; }
+  @keyframes fade { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .group { margin-bottom:46px; }
+  .group-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:14px; margin-bottom:20px; }
+  .eyebrow { display:inline-flex; align-items:center; gap:8px; font-size:10.5px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--brand); }
+  .eyebrow::before { content:""; width:7px; height:7px; border-radius:50%; background:var(--brand); }
+  .group-head h2 { margin:8px 0 0; font-size:clamp(26px,2.7vw,38px); }
+  .group-head p { margin:8px 0 0; color:var(--muted); font-size:13px; line-height:1.6; max-width:640px; }
+  .count-pill { border:1px solid var(--line); background:var(--card); border-radius:999px; padding:8px 14px; font-size:11px; font-weight:800; color:var(--ink-soft); white-space:nowrap; }
+  .masonry { column-count:2; column-gap:24px; }
+  .shot { break-inside:avoid; margin:0 0 24px; background:var(--card); border:1px solid var(--line); border-radius:20px; overflow:hidden; box-shadow:0 24px 50px -38px rgba(40,30,20,.4); }
+  .chrome { display:flex; align-items:center; gap:10px; padding:11px 14px; background:#fbf8f1; border-bottom:1px solid var(--line); }
+  .dots { display:inline-flex; gap:5px; flex-shrink:0; }
+  .dots i { width:8px; height:8px; border-radius:50%; background:#ddd5c6; display:block; }
+  .chrome .url { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; background:#fff; border:1px solid var(--line); border-radius:999px; padding:4px 10px; font-size:10px; font-weight:600; color:var(--muted); }
+  .shot-name { font-size:11px; font-weight:800; color:var(--ink); white-space:nowrap; }
+  .badge { background:var(--butter); color:var(--ink); border-radius:999px; padding:3px 8px; font-size:8.5px; font-weight:800; letter-spacing:.08em; white-space:nowrap; }
+  .frame { display:block; position:relative; text-decoration:none; background:#fff; }
+  .frame img { display:block; width:100%; height:auto; }
+  .open { position:absolute; right:14px; bottom:14px; background:var(--ink); color:#fff; border-radius:999px; padding:8px 13px; font-size:10.5px; font-weight:800; opacity:0; transform:translateY(6px); transition:.2s; box-shadow:0 10px 20px -10px rgba(0,0,0,.5); }
+  .frame:hover .open { opacity:1; transform:none; }
+  .phones { display:grid; grid-template-columns:repeat(auto-fill,minmax(218px,1fr)); gap:26px 20px; }
+  .phone { min-width:0; }
+  .phone-frame { position:relative; display:block; border-radius:32px; border:7px solid #17151f; background:#17151f; box-shadow:0 26px 46px -28px rgba(25,20,40,.55); overflow:hidden; }
+  .phone-frame img { display:block; width:100%; height:auto; border-radius:25px; }
+  .notch { display:none; }
+  .phone-cap { display:flex; align-items:flex-start; justify-content:space-between; gap:10px; margin-top:11px; padding:0 4px; }
+  .phone-cap strong { display:block; font-size:12.5px; font-weight:800; }
+  .phone-cap span { display:block; margin-top:2px; font-size:10px; font-weight:600; color:var(--muted); overflow-wrap:anywhere; }
+  .phone-cap a { flex-shrink:0; font-size:10px; font-weight:800; color:var(--brand); text-decoration:none; border-bottom:1px solid rgba(82,46,145,.3); padding-bottom:1px; }
+  .phone-cap .muted { color:#a7a294; font-weight:600; }
+  footer { background:var(--forest-deep); color:rgba(255,255,255,.55); font-size:11.5px; padding:24px 28px; }
+  footer .foot { max-width:1500px; margin:0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+  footer img { height:22px; width:auto; opacity:.9; }
+  @media (max-width:980px) { .masonry { column-count:1; } }
+  @media (max-width:620px) { .top-inner { padding:0 18px; } main { padding:24px 16px 44px; } .phones { grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px 12px; } .btn { padding:10px 15px; font-size:11px; } }
+  @media (prefers-reduced-motion:reduce) { * { animation:none !important; transition:none !important; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <img class="top-logo" src="assets/yokomart-wordmark-white.svg" alt="YokaMart" />
+    <div class="top-copy">
+      <span class="tag"><i></i>UI preview &middot; Reviews marquee &middot; Live analytics &amp; map &middot; 42 emails &middot; PWA &amp; offline &middot; Green theme</span>
+      <h1 class="display">Every page. Desktop + mobile.</h1>
+      <p>Customer and store-owner sign in/sign up, verified seller registration and the store builder now share one reference-inspired split-card layout. Storefront previews use a demo bag and saved favourites so every UI state is populated.</p>
+    </div>
+    <div class="top-actions">
+      <button class="btn active" type="button" data-view="desktop">Desktop &middot; 1440px</button>
+      <button class="btn" type="button" data-view="mobile">Mobile &middot; 390px</button>
+      <a class="btn" href="emails/index.html" target="_blank" rel="noopener">All 42 email previews &nearr;</a>
+      <a class="btn light" href="desktop/download.jpg" target="_blank" rel="noopener">PWA install preview &nearr;</a>
+    </div>
+  </div>
+  <svg class="top-wave" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0 C360,70 900,72 1440,6 L1440,60 L0,60 Z" fill="#f4f0e7"/></svg>
+</header>
+
+<main>
+  <section class="view active" id="view-desktop">
+    <div class="group" id="desktop-auth">
+      <div class="group-head">
+        <div><span class="eyebrow">Authentication &amp; onboarding</span><h2 class="display">Sign in, sign up &amp; seller onboarding</h2><p>The reference login layout adapted to the live theme: pale canvas, large white rounded card, accent gradient panel and a clean auth column with password visibility, social buttons and demo access. Applies to customers, store owners and the store creation flow.</p></div>
+        <span class="count-pill">4 auth screens &middot; NEW</span>
+      </div>
+      <div class="masonry"><article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/login</span><span class="badge">NEW</span><span class="shot-name">Sign in &middot; customer</span></div>
+  <a class="frame" href="desktop/login.jpg" target="_blank" rel="noopener">
+    <img src="desktop/login.jpg" alt="Customer sign in with Welcome Back, demo details and social login &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/login?role=owner</span><span class="badge">NEW</span><span class="shot-name">Sign in &middot; store owner</span></div>
+  <a class="frame" href="desktop/login-owner.jpg" target="_blank" rel="noopener">
+    <img src="desktop/login-owner.jpg" alt="Store owner sign in to Merchant Studio &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/signup</span><span class="badge">NEW</span><span class="shot-name">Sign up &middot; customer</span></div>
+  <a class="frame" href="desktop/signup-customer.jpg" target="_blank" rel="noopener">
+    <img src="desktop/signup-customer.jpg" alt="Customer sign up form &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/signup?role=owner</span><span class="badge">NEW</span><span class="shot-name">Sign up &middot; store owner</span></div>
+  <a class="frame" href="desktop/signup-owner.jpg" target="_blank" rel="noopener">
+    <img src="desktop/signup-owner.jpg" alt="Store owner sign up with onboarding steps &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article></div>
+    </div>
+    <div class="group" id="desktop-reviews">
+      <div class="group-head">
+        <div><span class="eyebrow">Reviews marquee</span><h2 class="display">Store &amp; customer reviews</h2><p>Dual horizontal marquee placed directly after Shop by mood — verified store reviews scroll one way while verified customer product reviews scroll the other way, pausing on hover.</p></div>
+        <span class="count-pill">New home section</span>
+      </div>
+      <div class="masonry"><article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/ &middot; Store &amp; customer reviews</span><span class="badge">NEW</span><span class="shot-name">Reviews marquee</span></div>
+  <a class="frame" href="desktop/reviews-marquee.jpg" target="_blank" rel="noopener">
+    <img src="desktop/reviews-marquee.jpg" alt="Store and customer reviews horizontal marquee after Shop by mood &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article></div>
+    </div>
+    <div class="group" id="desktop-pwa">
+      <div class="group-head">
+        <div><span class="eyebrow">Progressive Web App</span><h2 class="display">Install the app. Keep it offline.</h2><p>Download page with live install/cache status, platform steps and an install-help modal. The green header now includes a Get app action, and the service worker keeps cached pages, images and the logo working after localhost stops.</p></div>
+        <span class="count-pill">Install &amp; offline &middot; NEW</span>
+      </div>
+      <div class="masonry"><article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/download</span><span class="badge">NEW</span><span class="shot-name">Download app</span></div>
+  <a class="frame" href="desktop/download.jpg" target="_blank" rel="noopener">
+    <img src="desktop/download.jpg" alt="PWA download and offline page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/download &middot; Install app</span><span class="badge">NEW</span><span class="shot-name">Install instructions</span></div>
+  <a class="frame" href="desktop/pwa-install-modal.jpg" target="_blank" rel="noopener">
+    <img src="desktop/pwa-install-modal.jpg" alt="Install app instructions modal &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article></div>
+    </div>
+    <div class="group" id="desktop-storefront">
+      <div class="group-head">
+        <div><span class="eyebrow">Storefront</span><h2 class="display">Customer-facing pages</h2><p>Full-page desktop captures. Click any screenshot to open the full-resolution image in a new tab.</p></div>
+        <span class="count-pill">14 pages + 11 bonus states</span>
+      </div>
+      <div class="masonry"><article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/</span><span class="badge">Household essentials, electronics & more</span><span class="shot-name">Home</span></div>
+  <a class="frame" href="desktop/home.jpg" target="_blank" rel="noopener">
+    <img src="desktop/home.jpg" alt="Home page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/shop</span><span class="shot-name">Shop all</span></div>
+  <a class="frame" href="desktop/shop.jpg" target="_blank" rel="noopener">
+    <img src="desktop/shop.jpg" alt="Shop all page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/product/pulse-studio-headphones</span><span class="shot-name">Product</span></div>
+  <a class="frame" href="desktop/product.jpg" target="_blank" rel="noopener">
+    <img src="desktop/product.jpg" alt="Product page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/product/pulse-studio-headphones &middot; Sand</span><span class="badge">BONUS STATE</span><span class="shot-name">Product &middot; colour variant</span></div>
+  <a class="frame" href="desktop/product-colour-variant.jpg" target="_blank" rel="noopener">
+    <img src="desktop/product-colour-variant.jpg" alt="Product colour variant &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/product/yoka-custom-club-hoodie &middot; Red</span><span class="badge">NEW</span><span class="shot-name">Product &middot; colour photo</span></div>
+  <a class="frame" href="desktop/product-colour-hoodie.jpg" target="_blank" rel="noopener">
+    <img src="desktop/product-colour-hoodie.jpg" alt="Hoodie Red colour variant real photo &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/product/pulse-studio-headphones &middot; Film</span><span class="badge">BONUS STATE</span><span class="shot-name">Product film modal</span></div>
+  <a class="frame" href="desktop/product-film.jpg" target="_blank" rel="noopener">
+    <img src="desktop/product-film.jpg" alt="Product film modal &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/ &middot; Create my store</span><span class="badge">NEW</span><span class="shot-name">Store builder band</span></div>
+  <a class="frame" href="desktop/create-store-band.jpg" target="_blank" rel="noopener">
+    <img src="desktop/create-store-band.jpg" alt="Create my store storefront band &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/favorites</span><span class="shot-name">Wishlist</span></div>
+  <a class="frame" href="desktop/favorites.jpg" target="_blank" rel="noopener">
+    <img src="desktop/favorites.jpg" alt="Wishlist page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/cart</span><span class="shot-name">Cart</span></div>
+  <a class="frame" href="desktop/cart.jpg" target="_blank" rel="noopener">
+    <img src="desktop/cart.jpg" alt="Cart page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/cart &middot; bag drawer</span><span class="badge">BONUS STATE</span><span class="shot-name">Cart drawer</span></div>
+  <a class="frame" href="desktop/cart-drawer.jpg" target="_blank" rel="noopener">
+    <img src="desktop/cart-drawer.jpg" alt="Cart drawer &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/checkout</span><span class="shot-name">Checkout &middot; delivery</span></div>
+  <a class="frame" href="desktop/checkout.jpg" target="_blank" rel="noopener">
+    <img src="desktop/checkout.jpg" alt="Checkout &middot; delivery page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/checkout &middot; Payment method</span><span class="badge">BONUS STATE</span><span class="shot-name">Checkout &middot; payment</span></div>
+  <a class="frame" href="desktop/checkout-payment.jpg" target="_blank" rel="noopener">
+    <img src="desktop/checkout-payment.jpg" alt="Checkout &middot; payment page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/checkout &middot; Summary</span><span class="badge">BONUS STATE</span><span class="shot-name">Checkout &middot; summary</span></div>
+  <a class="frame" href="desktop/checkout-summary.jpg" target="_blank" rel="noopener">
+    <img src="desktop/checkout-summary.jpg" alt="Checkout &middot; summary page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/shop &middot; Quick view</span><span class="badge">BONUS STATE</span><span class="shot-name">Quick view</span></div>
+  <a class="frame" href="desktop/quick-view.jpg" target="_blank" rel="noopener">
+    <img src="desktop/quick-view.jpg" alt="Quick view product popup &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/shop &middot; Floating cart</span><span class="badge">BONUS STATE</span><span class="shot-name">Floating cart</span></div>
+  <a class="frame" href="desktop/floating-cart.jpg" target="_blank" rel="noopener">
+    <img src="desktop/floating-cart.jpg" alt="Floating cart button and hover preview &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/shop &middot; Added to bag</span><span class="badge">BONUS STATE</span><span class="shot-name">Centered notification</span></div>
+  <a class="frame" href="desktop/toast-centered.jpg" target="_blank" rel="noopener">
+    <img src="desktop/toast-centered.jpg" alt="Centered add-to-cart notification &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/shop &middot; New drops</span><span class="badge">LIVE PHOTOS</span><span class="shot-name">Actual product imagery</span></div>
+  <a class="frame" href="desktop/shop-new-drops.jpg" target="_blank" rel="noopener">
+    <img src="desktop/shop-new-drops.jpg" alt="Toyota GR86, Yoka Custom hoodie and canvas tote product cards &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/orders</span><span class="shot-name">Orders</span></div>
+  <a class="frame" href="desktop/orders.jpg" target="_blank" rel="noopener">
+    <img src="desktop/orders.jpg" alt="Orders page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/account</span><span class="shot-name">Account</span></div>
+  <a class="frame" href="desktop/account.jpg" target="_blank" rel="noopener">
+    <img src="desktop/account.jpg" alt="Account page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/account?tab=orders</span><span class="badge">BONUS STATE</span><span class="shot-name">Account &middot; orders</span></div>
+  <a class="frame" href="desktop/account-orders.jpg" target="_blank" rel="noopener">
+    <img src="desktop/account-orders.jpg" alt="Account orders tab &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/account?tab=favourites</span><span class="badge">BONUS STATE</span><span class="shot-name">Account &middot; favourites</span></div>
+  <a class="frame" href="desktop/account-favourites.jpg" target="_blank" rel="noopener">
+    <img src="desktop/account-favourites.jpg" alt="Account favourites tab &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/about</span><span class="shot-name">About us</span></div>
+  <a class="frame" href="desktop/about.jpg" target="_blank" rel="noopener">
+    <img src="desktop/about.jpg" alt="About us page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/contact</span><span class="shot-name">Contact us</span></div>
+  <a class="frame" href="desktop/contact.jpg" target="_blank" rel="noopener">
+    <img src="desktop/contact.jpg" alt="Contact us page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/privacy</span><span class="shot-name">Privacy &amp; legal</span></div>
+  <a class="frame" href="desktop/privacy.jpg" target="_blank" rel="noopener">
+    <img src="desktop/privacy.jpg" alt="Privacy and legal page with privacy, return and shipping policies &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/terms</span><span class="shot-name">Terms &amp; conditions</span></div>
+  <a class="frame" href="desktop/terms.jpg" target="_blank" rel="noopener">
+    <img src="desktop/terms.jpg" alt="Terms and conditions page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article></div>
+    </div>
+    <div class="group" id="desktop-analytics">
+      <div class="group-head">
+        <div><span class="eyebrow">Live analytics</span><h2 class="display">Real-time store &amp; platform analytics</h2><p>5-second polling dashboard with live shopper sessions, an interactive world map with animated location dots, modern KPI cards that fit any currency, sales/funnel tabs, platform merchant health and instant sale alerts.</p></div>
+        <span class="count-pill">5 analytics screens &middot; NEW</span>
+      </div>
+      <div class="masonry"><article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/analytics &middot; Shopper map</span><span class="badge">NEW</span><span class="shot-name">Live shopper map</span></div>
+  <a class="frame" href="desktop/admin-analytics-map.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-analytics-map.jpg" alt="Interactive live shopper world map with animated location dots &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/analytics?tab=sales</span><span class="badge">NEW</span><span class="shot-name">Sales &amp; products</span></div>
+  <a class="frame" href="desktop/admin-analytics-sales.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-analytics-sales.jpg" alt="Sales and products analytics tab &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/analytics?tab=funnel</span><span class="badge">NEW</span><span class="shot-name">Cart &amp; checkout funnel</span></div>
+  <a class="frame" href="desktop/admin-analytics-funnel.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-analytics-funnel.jpg" alt="Cart and checkout funnel analytics tab &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/analytics?tab=platform</span><span class="badge">NEW</span><span class="shot-name">Platform overview</span></div>
+  <a class="frame" href="desktop/admin-analytics-platform.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-analytics-platform.jpg" alt="Platform overview merchant health and leaderboard &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/analytics &middot; Seller view</span><span class="badge">NEW</span><span class="shot-name">Seller analytics</span></div>
+  <a class="frame" href="desktop/admin-analytics-seller.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-analytics-seller.jpg" alt="Seller analytics isolated to own store &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article></div>
+    </div>
+    <div class="group" id="desktop-admin">
+      <div class="group-head">
+        <div><span class="eyebrow">Merchant Studio</span><h2 class="display">Back office pages</h2><p>Orders, products, customers, analytics, Yoka Store and settings &middot; with bonus captures for the product wizard and settings tabs.</p></div>
+        <span class="count-pill">8 pages + 21 bonus states</span>
+      </div>
+      <div class="masonry"><article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin</span><span class="shot-name">Overview</span></div>
+  <a class="frame" href="desktop/admin-overview.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-overview.jpg" alt="Overview page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/orders</span><span class="shot-name">Orders</span></div>
+  <a class="frame" href="desktop/admin-orders.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-orders.jpg" alt="Orders page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/products</span><span class="shot-name">Products</span></div>
+  <a class="frame" href="desktop/admin-products.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-products.jpg" alt="Products page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/products &middot; Add product</span><span class="badge">BONUS STATE</span><span class="shot-name">Product wizard</span></div>
+  <a class="frame" href="desktop/admin-product-modal.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-product-modal.jpg" alt="Add product wizard modal &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/products &middot; Variable product</span><span class="badge">BONUS STATE</span><span class="shot-name">Variable product wizard</span></div>
+  <a class="frame" href="desktop/admin-product-modal-variable.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-product-modal-variable.jpg" alt="Variable product wizard &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/products &middot; Colour photos</span><span class="badge">BONUS STATE</span><span class="shot-name">Product &middot; colour photos</span></div>
+  <a class="frame" href="desktop/admin-product-colour-photos.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-product-colour-photos.jpg" alt="Product colour photo editor &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/customers</span><span class="shot-name">Customers</span></div>
+  <a class="frame" href="desktop/admin-customers.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-customers.jpg" alt="Customers page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/analytics</span><span class="badge">LIVE</span><span class="shot-name">Analytics &middot; live view</span></div>
+  <a class="frame" href="desktop/admin-analytics.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-analytics.jpg" alt="Live analytics dashboard with live shopper sessions and map &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/integrations</span><span class="shot-name">Yoka Store</span></div>
+  <a class="frame" href="desktop/admin-integrations.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-integrations.jpg" alt="Yoka Store dashboard &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/integrations &middot; Storefront</span><span class="badge">BONUS STATE</span><span class="shot-name">Storefront customizer</span></div>
+  <a class="frame" href="desktop/admin-yokastore-customizer.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-yokastore-customizer.jpg" alt="Storefront customizer tab &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/create-store</span><span class="badge">NEW</span><span class="shot-name">Store builder</span></div>
+  <a class="frame" href="desktop/admin-create-store.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-create-store.jpg" alt="Store builder wizard &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/create-store &middot; Brand</span><span class="badge">BONUS STATE</span><span class="shot-name">Store builder &middot; brand</span></div>
+  <a class="frame" href="desktop/admin-create-store-brand.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-create-store-brand.jpg" alt="Store builder brand and logo step &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/create-store &middot; Products</span><span class="badge">BONUS STEP</span><span class="shot-name">Store builder &middot; products</span></div>
+  <a class="frame" href="desktop/admin-create-store-products.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-create-store-products.jpg" alt="Store builder products step &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/create-store &middot; Storefront</span><span class="badge">BONUS STEP</span><span class="shot-name">Store builder &middot; storefront</span></div>
+  <a class="frame" href="desktop/admin-create-store-storefront.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-create-store-storefront.jpg" alt="Store builder storefront customizer step &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/create-store &middot; Delivery</span><span class="badge">BONUS STEP</span><span class="shot-name">Store builder &middot; delivery</span></div>
+  <a class="frame" href="desktop/admin-create-store-delivery.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-create-store-delivery.jpg" alt="Store builder delivery and payments step &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/create-store &middot; Launch</span><span class="badge">BONUS STATE</span><span class="shot-name">Store builder &middot; launch</span></div>
+  <a class="frame" href="desktop/admin-create-store-launch.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-create-store-launch.jpg" alt="Store builder review and launch step &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/create-store &middot; Live</span><span class="badge">BONUS STATE</span><span class="shot-name">Store builder &middot; store live</span></div>
+  <a class="frame" href="desktop/admin-create-store-success.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-create-store-success.jpg" alt="Store builder success with desktop and phone previews &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/create-store &middot; From profile</span><span class="badge">BONUS STATE</span><span class="shot-name">Store builder &middot; opening</span></div>
+  <a class="frame" href="desktop/admin-create-store-opening.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-create-store-opening.jpg" alt="Store opening beat before the Merchant Studio dashboard &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/register-store</span><span class="badge">NEW</span><span class="shot-name">Seller registration</span></div>
+  <a class="frame" href="desktop/admin-register-store.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-register-store.jpg" alt="Seller registration owner account step &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/register-store &middot; Verification</span><span class="badge">BONUS STEP</span><span class="shot-name">Registration &middot; verification</span></div>
+  <a class="frame" href="desktop/admin-register-verify.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-register-verify.jpg" alt="Seller registration store and verification code step &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/register-store &middot; Guidelines</span><span class="badge">NEW</span><span class="shot-name">Registration &middot; guidelines</span></div>
+  <a class="frame" href="desktop/admin-register-guidelines.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-register-guidelines.jpg" alt="Seller registration premium theme-aware guideline checkboxes &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/register-store &middot; Approved</span><span class="badge">BONUS STATE</span><span class="shot-name">Registration &middot; approved</span></div>
+  <a class="frame" href="desktop/admin-register-success.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-register-success.jpg" alt="Seller registration approved with unique workspace &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin?store=alex-yoka-store</span><span class="badge">NEW</span><span class="shot-name">Seller store dashboard</span></div>
+  <a class="frame" href="desktop/admin-seller-dashboard.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-seller-dashboard.jpg" alt="Unique store admin dashboard for a registered seller &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/platform</span><span class="badge">NEW</span><span class="shot-name">Platform admin &middot; owners</span></div>
+  <a class="frame" href="desktop/admin-platform.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-platform.jpg" alt="Platform owner dashboard with every store and guidelines tracking &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/settings</span><span class="shot-name">Settings</span></div>
+  <a class="frame" href="desktop/admin-settings.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-settings.jpg" alt="Settings page &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/settings?tab=appearance</span><span class="badge">BONUS STATE</span><span class="shot-name">Settings &middot; appearance</span></div>
+  <a class="frame" href="desktop/admin-settings-appearance.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-settings-appearance.jpg" alt="Settings appearance tab &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/settings?tab=marquee</span><span class="badge">BONUS STATE</span><span class="shot-name">Settings &middot; marquee editor</span></div>
+  <a class="frame" href="desktop/admin-settings-marquee.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-settings-marquee.jpg" alt="Settings marquee editor &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/settings?tab=delivery</span><span class="badge">BONUS STATE</span><span class="shot-name">Settings &middot; delivery</span></div>
+  <a class="frame" href="desktop/admin-settings-delivery.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-settings-delivery.jpg" alt="Settings delivery tab &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/settings?tab=currencies</span><span class="badge">BONUS STATE</span><span class="shot-name">Settings &middot; currencies</span></div>
+  <a class="frame" href="desktop/admin-settings-currencies.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-settings-currencies.jpg" alt="Settings currencies tab &middot; desktop preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+</div>
+    </div>
+  </section>
+
+    <div class="group" id="desktop-emails">
+      <div class="group-head">
+        <div><span class="eyebrow">Email system</span><h2 class="display">Every email, ready to send.</h2><p>42 modern table-based emails with the original YokaMart logo, a refined header and footer, email-preferences link and one-click unsubscribe &mdash; covering account security, seller onboarding, orders, payments, returns, stock alerts, marketing and support. Preview every template at <strong>/emails</strong> or manage them in <strong>/admin/emails</strong>. Offline gallery of every email: <a href="emails/index.html" target="_blank" rel="noopener" style="color:var(--brand);font-weight:800;">previews/emails/index.html</a>.</p></div>
+        <span class="count-pill">42 templates &middot; 10 captures &middot; NEW</span>
+      </div>
+      <div class="masonry"><article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/emails</span><span class="badge">NEW</span><span class="shot-name">Email preview gallery</span></div>
+  <a class="frame" href="desktop/emails-gallery.jpg" target="_blank" rel="noopener">
+    <img src="desktop/emails-gallery.jpg" alt="Email preview gallery · desktop" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/admin/emails</span><span class="badge">NEW</span><span class="shot-name">Email Studio · admin</span></div>
+  <a class="frame" href="desktop/admin-email-studio.jpg" target="_blank" rel="noopener">
+    <img src="desktop/admin-email-studio.jpg" alt="Merchant Studio Email Studio · desktop" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/email-preferences</span><span class="badge">NEW</span><span class="shot-name">Email preferences & unsubscribe</span></div>
+  <a class="frame" href="desktop/email-preferences.jpg" target="_blank" rel="noopener">
+    <img src="desktop/email-preferences.jpg" alt="Email preferences and unsubscribe page · desktop" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/emails · customer welcome</span><span class="shot-name">Email · Customer welcome</span></div>
+  <a class="frame" href="desktop/email-preview-customer_welcome.jpg" target="_blank" rel="noopener">
+    <img src="desktop/email-preview-customer_welcome.jpg" alt="Customer welcome email preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/emails · order confirmation</span><span class="shot-name">Email · Order confirmation</span></div>
+  <a class="frame" href="desktop/email-preview-order_confirmation.jpg" target="_blank" rel="noopener">
+    <img src="desktop/email-preview-order_confirmation.jpg" alt="Order confirmation email preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/emails · order cancelled</span><span class="shot-name">Email · Order cancelled</span></div>
+  <a class="frame" href="desktop/email-preview-order_cancelled.jpg" target="_blank" rel="noopener">
+    <img src="desktop/email-preview-order_cancelled.jpg" alt="Order cancelled email preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/emails · new sale alert</span><span class="shot-name">Email · New sale alert</span></div>
+  <a class="frame" href="desktop/email-preview-new_sale_alert.jpg" target="_blank" rel="noopener">
+    <img src="desktop/email-preview-new_sale_alert.jpg" alt="Merchant new sale alert email preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/emails · password reset</span><span class="shot-name">Email · Password reset</span></div>
+  <a class="frame" href="desktop/email-preview-password_reset.jpg" target="_blank" rel="noopener">
+    <img src="desktop/email-preview-password_reset.jpg" alt="Password reset email preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/emails · email preferences</span><span class="shot-name">Email · Email preferences updated</span></div>
+  <a class="frame" href="desktop/email-preview-email_preferences.jpg" target="_blank" rel="noopener">
+    <img src="desktop/email-preview-email_preferences.jpg" alt="Email preferences updated email preview" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/emails · full email + footer</span><span class="badge">FULL EMAIL</span><span class="shot-name">Email · Premium header, footer & unsubscribe</span></div>
+  <a class="frame" href="desktop/email-full-customer_welcome.jpg" target="_blank" rel="noopener">
+    <img src="desktop/email-full-customer_welcome.jpg" alt="Full customer welcome email with premium header and footer" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article></div>
+    </div>
+  <section class="view" id="view-mobile">
+    <div class="group" id="mobile-auth">
+      <div class="group-head">
+        <div><span class="eyebrow">Mobile &middot; authentication</span><h2 class="display">Sign in &amp; store onboarding</h2><p>The same reference-inspired auth card on phones &mdash; role switcher, password reveal, social buttons and demo fill, with zero horizontal overflow.</p></div>
+        <span class="count-pill">6 featured screens &middot; 4 NEW</span>
+      </div>
+      <div class="phones"><article class="phone">
+  <a class="phone-frame" href="mobile/login.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/login.jpg" alt="Customer sign in &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Sign in</strong><span>/login</span></div><span class="muted">Customer</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/login-owner.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/login-owner.jpg" alt="Store owner sign in &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Sign in</strong><span>/login?role=owner</span></div><span class="muted">Store owner</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/signup-customer.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/signup-customer.jpg" alt="Customer sign up &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Sign up</strong><span>/signup</span></div><span class="muted">Customer</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/signup-owner.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/signup-owner.jpg" alt="Store owner sign up &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Sign up</strong><span>/signup?role=owner</span></div><span class="muted">Store owner</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-register-store.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-register-store.jpg" alt="Seller registration owner account step &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Seller registration</strong><span>/admin/register-store</span></div><span class="muted">Step 1 of 3</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/account.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/account.jpg" alt="Signed-in customer account &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Account</strong><span>/account</span></div><span class="muted">Signed in</span></div>
+</article></div>
+    </div>
+    <div class="group" id="mobile-pwa">
+      <div class="group-head">
+        <div><span class="eyebrow">Mobile &middot; Progressive Web App</span><h2 class="display">Download &amp; offline app</h2><p>Installable mobile PWA with a dedicated download page, install-help sheet and an install icon in the mobile header. Works from cache when the local server is stopped.</p></div>
+        <span class="count-pill">2 screens &middot; NEW</span>
+      </div>
+      <div class="phones"><article class="phone">
+  <a class="phone-frame" href="mobile/download.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/download.jpg" alt="Download YokaMart app &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Download app</strong><span>/download</span></div><span class="muted">Install + offline</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/pwa-install-modal.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/pwa-install-modal.jpg" alt="Install app instructions sheet &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Install app</strong><span>Modal</span></div><span class="muted">Desktop / Android / iOS</span></div>
+</article></div>
+    </div>
+    <div class="group">
+      <div class="group-head">
+        <div><span class="eyebrow">Mobile &middot; 390 &middot; 844</span><h2 class="display">Top screen of every page</h2><p>Phone viewport captures with the live mobile header, bottom tab bar and sticky cart bar. Storefront pages use the seeded demo bag and favourites.</p></div>
+        <span class="count-pill">29 screens</span>
+      </div>
+      <div class="phones"><article class="phone">
+  <a class="phone-frame" href="mobile/home.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/home.jpg" alt="Home &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Home</strong><span>/</span></div><a href="mobile/home-full.jpg" target="_blank" rel="noopener">Full page &nearr;</a></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/reviews-marquee.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/reviews-marquee.jpg" alt="Store and customer reviews marquee &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Reviews marquee</strong><span>/ &middot; after Shop by mood</span></div><span class="muted">New section</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/shop.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/shop.jpg" alt="Shop all &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Shop all</strong><span>/shop</span></div><a href="mobile/shop-full.jpg" target="_blank" rel="noopener">Full page &nearr;</a></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/product.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/product.jpg" alt="Product &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Product</strong><span>/product/pulse-studio-headphones</span></div><a href="mobile/product-full.jpg" target="_blank" rel="noopener">Full page &nearr;</a></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/product-colour-variant.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/product-colour-variant.jpg" alt="Product colour variant &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Colour variants</strong><span>/product/pulse-studio-headphones</span></div><span class="muted">Bonus state</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/product-film.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/product-film.jpg" alt="Product film modal &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Play film</strong><span>Product video modal</span></div><span class="muted">Bonus state</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/create-store-band.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/create-store-band.jpg" alt="Create my store band &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Create my store</strong><span>/ &middot; store builder</span></div><span class="muted">Bonus state</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/favorites.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/favorites.jpg" alt="Wishlist &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Wishlist</strong><span>/favorites</span></div><span class="muted">Top screen</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/cart.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/cart.jpg" alt="Cart &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Cart</strong><span>/cart</span></div><span class="muted">Top screen</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/checkout.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/checkout.jpg" alt="Checkout &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Checkout</strong><span>/checkout</span></div><a href="mobile/checkout-full.jpg" target="_blank" rel="noopener">Full page &nearr;</a></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/orders.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/orders.jpg" alt="Orders &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Orders</strong><span>/orders</span></div><span class="muted">Top screen</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/account.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/account.jpg" alt="Account &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Account</strong><span>/account</span></div><a href="mobile/account-full.jpg" target="_blank" rel="noopener">Full page &nearr;</a></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/about.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/about.jpg" alt="About us &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>About us</strong><span>/about</span></div><span class="muted">Top screen</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/contact.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/contact.jpg" alt="Contact us &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Contact us</strong><span>/contact</span></div><span class="muted">Top screen</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/privacy.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/privacy.jpg" alt="Privacy and legal &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Privacy &amp; legal</strong><span>/privacy</span></div><span class="muted">Top screen</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/terms.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/terms.jpg" alt="Terms and conditions &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Terms &amp; conditions</strong><span>/terms</span></div><span class="muted">Top screen</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/quick-view.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/quick-view.jpg" alt="Quick view product popup &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Quick view</strong><span>/shop &middot; popup</span></div><span class="muted">Bonus state</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-overview.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-overview.jpg" alt="Overview &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Overview</strong><span>/admin</span></div><span class="muted">Top screen</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-orders.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-orders.jpg" alt="Orders &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Orders</strong><span>/admin/orders</span></div><span class="muted">Top screen</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-products.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-products.jpg" alt="Products &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Products</strong><span>/admin/products</span></div><span class="muted">Top screen</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-customers.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-customers.jpg" alt="Customers &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Customers</strong><span>/admin/customers</span></div><span class="muted">Top screen</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-analytics.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-analytics.jpg" alt="Analytics &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Analytics</strong><span>/admin/analytics</span></div><span class="muted">Live view</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-analytics-map.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-analytics-map.jpg" alt="Live shopper locations map &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Analytics map</strong><span>/admin/analytics</span></div><span class="muted">Live shopper map</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-integrations.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-integrations.jpg" alt="Yoka Store dashboard &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Yoka Store</strong><span>/admin/integrations</span></div><span class="muted">Top screen</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-create-store.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-create-store.jpg" alt="Store builder wizard &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Store builder</strong><span>/admin/create-store</span></div><span class="muted">NEW</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-create-store-brand.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-create-store-brand.jpg" alt="Store builder brand step &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Store builder &middot; brand</strong><span>/admin/create-store</span></div><span class="muted">Bonus step</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-create-store-success.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-create-store-success.jpg" alt="Store builder success &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Store builder &middot; live</strong><span>/admin/create-store</span></div><span class="muted">Bonus step</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-register-store.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-register-store.jpg" alt="Seller registration &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Seller registration</strong><span>/admin/register-store</span></div><span class="muted">NEW</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-platform.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-platform.jpg" alt="Platform admin &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Platform admin</strong><span>/admin/platform</span></div><span class="muted">NEW</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-settings.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-settings.jpg" alt="Settings &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Settings</strong><span>/admin/settings</span></div><span class="muted">Top screen</span></div>
+</article></div>
+    </div>
+        <div class="group" id="mobile-emails">
+      <div class="group-head">
+        <div><span class="eyebrow">Mobile &middot; Email system</span><h2 class="display">Email gallery, preferences &amp; studio</h2><p>Preview all 42 branded emails, manage email preferences or unsubscribe in one tap, and open the Merchant Studio Email Studio from a phone &mdash; zero horizontal overflow.</p></div>
+        <span class="count-pill">3 screens &middot; NEW</span>
+      </div>
+      <div class="phones"><article class="phone">
+  <a class="phone-frame" href="mobile/emails.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/emails.jpg" alt="Email preview gallery &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Email preview gallery</strong><span>/emails</span></div><span class="muted">42 templates</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/email-preferences.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/email-preferences.jpg" alt="Email preferences &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Email preferences</strong><span>/email-preferences</span></div><span class="muted">Preferences + unsubscribe</span></div>
+</article>
+<article class="phone">
+  <a class="phone-frame" href="mobile/admin-email-studio.jpg" target="_blank" rel="noopener">
+    <span class="notch"></span>
+    <img src="mobile/admin-email-studio.jpg" alt="Email Studio &middot; mobile preview" loading="lazy" />
+  </a>
+  <div class="phone-cap"><div><strong>Email Studio</strong><span>/admin/emails</span></div><span class="muted">Admin + outbox</span></div>
+</article></div>
+    </div>
+<div class="group">
+      <div class="group-head">
+        <div><span class="eyebrow">Mobile &middot; full length</span><h2 class="display">Scroll-through captures</h2><p>Full mobile pages for the six longest screens (fixed bars hidden in these captures so every section is visible).</p></div>
+        <span class="count-pill">6 full pages</span>
+      </div>
+      <div class="masonry"><article class="shot shot-mobile-full">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/</span><span class="shot-name">Home &middot; full mobile page</span></div>
+  <a class="frame" href="mobile/home-full.jpg" target="_blank" rel="noopener">
+    <img src="mobile/home-full.jpg" alt="Home full mobile page" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot shot-mobile-full">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/shop</span><span class="shot-name">Shop all &middot; full mobile page</span></div>
+  <a class="frame" href="mobile/shop-full.jpg" target="_blank" rel="noopener">
+    <img src="mobile/shop-full.jpg" alt="Shop all full mobile page" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot shot-mobile-full">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/product/pulse-studio-headphones</span><span class="shot-name">Product &middot; full mobile page</span></div>
+  <a class="frame" href="mobile/product-full.jpg" target="_blank" rel="noopener">
+    <img src="mobile/product-full.jpg" alt="Product full mobile page" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot shot-mobile-full">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/checkout</span><span class="shot-name">Checkout &middot; full mobile page</span></div>
+  <a class="frame" href="mobile/checkout-full.jpg" target="_blank" rel="noopener">
+    <img src="mobile/checkout-full.jpg" alt="Checkout full mobile page" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot shot-mobile-full">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/account</span><span class="shot-name">Account &middot; full mobile page</span></div>
+  <a class="frame" href="mobile/account-full.jpg" target="_blank" rel="noopener">
+    <img src="mobile/account-full.jpg" alt="Account full mobile page" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article>
+<article class="shot shot-mobile-full">
+  <div class="chrome"><span class="dots"><i></i><i></i><i></i></span><span class="url">yokomart.com/about</span><span class="shot-name">About us &middot; full mobile page</span></div>
+  <a class="frame" href="mobile/about-full.jpg" target="_blank" rel="noopener">
+    <img src="mobile/about-full.jpg" alt="About us full mobile page" loading="lazy" />
+    <span class="open">Open full image &nearr;</span>
+  </a>
+</article></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot">
+    <img src="assets/yokomart-wordmark-white.svg" alt="YokaMart" />
+    <span>UI preview board &middot; 76 desktop captures + 45 mobile captures (39 top screens + 6 full-page scroll-throughs) &middot; Store &amp; customer reviews marquee, live analytics with shopper map &amp; instant sale alerts, 42 branded emails + preview gallery &amp; email preferences, installable PWA, offline mode, auth, seller onboarding, store builder, 12 theme colours &amp; green theme</span>
+  </div>
+</footer>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll('[data-view]'));
+  const views = { desktop: document.getElementById('view-desktop'), mobile: document.getElementById('view-mobile') };
+  function setView(name, scroll) {
+    if (!views[name]) name = 'desktop';
+    Object.entries(views).forEach(([key, el]) => el.classList.toggle('active', key === name));
+    buttons.forEach(btn => btn.classList.toggle('active', btn.dataset.view === name));
+    if (scroll) window.scrollTo({ top: 0, behavior: 'smooth' });
+    try { history.replaceState(null, '', '#' + name); } catch (error) { /* file previews may block history updates */ }
+  }
+  buttons.forEach(btn => btn.addEventListener('click', () => setView(btn.dataset.view, true)));
+  setView(location.hash === '#mobile' ? 'mobile' : 'desktop', false);
+</script>
+</body>
+</html>

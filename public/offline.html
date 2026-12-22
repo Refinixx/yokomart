@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>You're offline · YokaMart</title>
+    <meta name="theme-color" content="#0e7a5f" />
+    <link rel="icon" href="/logo/favicon.svg" type="image/svg+xml" />
+    <style>
+      :root { color-scheme: light; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background: #fbfaf8;
+        color: #191725;
+        font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      .card {
+        width: 100%;
+        max-width: 460px;
+        text-align: center;
+        background: #ffffff;
+        border: 1px solid #ece9f3;
+        border-radius: 32px;
+        padding: 38px 28px 34px;
+        box-shadow: 0 28px 70px -48px rgba(12, 44, 34, 0.45);
+      }
+      .logo {
+        width: 68px;
+        height: 68px;
+        border-radius: 20px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #e3f5ef;
+        border: 1px solid #c6e8dc;
+        overflow: hidden;
+      }
+      .logo img { width: 68px; height: 68px; border-radius: 20px; display: block; }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        margin-top: 20px;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: #e3f5ef;
+        color: #0a5845;
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+      }
+      .pill i { width: 6px; height: 6px; border-radius: 50%; background: #0e7a5f; display: inline-block; }
+      h1 { margin: 14px 0 0; font-size: 30px; line-height: 1.05; letter-spacing: -0.04em; }
+      h1 em { font-family: Georgia, "Times New Roman", serif; font-weight: 400; font-style: italic; letter-spacing: -0.02em; color: #0e7a5f; }
+      p { margin: 12px auto 0; max-width: 330px; color: #77738a; font-size: 13px; line-height: 1.65; }
+      .actions { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+      button, a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 15px;
+        padding: 13px 22px;
+        font: inherit;
+        font-size: 12.5px;
+        font-weight: 800;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+      }
+      button { border: 0; background: #0e7a5f; color: #ffffff; }
+      button:hover { background: #0a5845; }
+      a { border: 1px solid #ece9f3; background: #ffffff; color: #191725; }
+      a:hover { border-color: #0e7a5f; color: #0a5845; }
+      button:active, a:active { transform: scale(0.985); }
+      .note {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid #ece9f3;
+        color: #9a96ab;
+        font-size: 10.5px;
+        line-height: 1.6;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <span class="logo"><img src="/icons/icon-192.png" alt="YokaMart app icon" /></span>
+      <span class="pill"><i></i> Offline mode</span>
+      <h1>You&rsquo;re off the grid. <em>Still open.</em></h1>
+      <p>This page isn&rsquo;t saved yet. Head back to a cached YokaMart page, or reconnect and keep browsing when you&rsquo;re online.</p>
+      <div class="actions">
+        <button type="button" onclick="window.location.href='/'">Try cached home</button>
+        <a href="/download">Get the app</a>
+      </div>
+      <p class="note">Installed YokaMart keeps saved pages, your bag and favourites available even when localhost is stopped.</p>
+    </main>
+  </body>
+</html>

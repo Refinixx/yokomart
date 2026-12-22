@@ -1,0 +1,119 @@
+// YokaMart analytics blueprint — reference schema for PostgreSQL / MySQL / Supabase.
+// Run `npx prisma migrate dev --name analytics` after setting DATABASE_URL, then swap the
+// TODO [DB CONNECT] blocks in src/lib/repositories/analytics.ts and notifications.ts.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  MERCHANT
+  SUPER_ADMIN
+}
+
+enum EventType {
+  HEARTBEAT // Fired every 30s while tab is open (tracks Live Online Users)
+  PAGE_VIEW
+  PRODUCT_VIEW
+  ADD_TO_CART
+  BEGIN_CHECKOUT
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  FAILED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String   @unique
+  role      Role     @default(CUSTOMER)
+  stores    Store[]
+  createdAt DateTime @default(now())
+
+  @@index([email])
+}
+
+model Store {
+  id             String           @id @default(cuid())
+  ownerId        String
+  owner          User             @relation(fields: [ownerId], references: [id])
+  name           String
+  slug           String           @unique
+  plan           String           @default("starter") // "starter" | "pro"
+  isPlatformMain Boolean          @default(false) // True for your main flagship store (store_main)
+  events         AnalyticsEvent[]
+  orders         Order[]
+  createdAt      DateTime         @default(now())
+
+  @@index([isPlatformMain])
+}
+
+model AnalyticsEvent {
+  id          String    @id @default(cuid())
+  storeId     String
+  store       Store     @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  sessionId   String
+  eventType   EventType
+  path        String? // e.g. "/products/air-max" or "/checkout"
+  productId   String?
+  productName String?
+  cartValue   Float? // Live monetary value in cart/checkout
+  referrer    String? // e.g. "instagram.com", "google.com", "direct"
+  createdAt   DateTime  @default(now())
+
+  @@index([storeId, createdAt])
+  @@index([storeId, eventType, createdAt])
+  @@index([sessionId, createdAt])
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  storeId       String
+  store         Store       @relation(fields: [storeId], references: [id], onDelete: Cascade)
+  orderNumber   String      @unique
+  totalAmount   Float
+  status        OrderStatus @default(PAID)
+  customerEmail String
+  customerName  String?
+  sessionId     String?
+  items         OrderItem[]
+  createdAt     DateTime    @default(now())
+
+  @@index([storeId, status, createdAt])
+  @@index([createdAt])
+}
+
+model OrderItem {
+  id        String  @id @default(cuid())
+  orderId   String
+  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId String?
+  name      String
+  quantity  Int     @default(1)
+  unitPrice Float
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model PushSubscription {
+  id        String   @id @default(cuid())
+  userId    String
+  storeId   String
+  endpoint  String   @unique
+  p256dh    String
+  auth      String
+  mode      String   @default("webpush") // "webpush" | "local"
+  createdAt DateTime @default(now())
+
+  @@index([storeId])
+}
